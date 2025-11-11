@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Moderación · NeoBlog{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Centro de moderación</h1>
+    <p class="text-muted mb-0">Aprueba o rechaza comentarios pendientes de los usuarios.</p>
+  </div>
+  <span class="badge bg-warning-subtle text-warning-emphasis py-2 px-3">
+    {{ comments|length }} pendiente{% if comments|length != 1 %}s{% endif %}
+  </span>
+</div>
+
+{% if comments %}
+  <div class="list-group shadow-sm">
+    {% for comment in comments %}
+      <div class="list-group-item p-4">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-1">{{ comment.autor.nombre or comment.autor.mail or 'Anónimo' }}</h2>
+            <small class="text-muted">Post: {{ comment.post.titulo }}</small>
+          </div>
+          <span class="badge bg-warning text-dark">Pendiente</span>
+        </div>
+        <p class="mb-3 text-body">{{ comment.contenido }}</p>
+        <div class="d-flex gap-3 small text-muted">
+          <span>Post: {{ comment.post.titulo }}</span>
+          <span>Enviado el {{ comment.created_at | format_datetime }}</span>
+        </div>
+        <div class="d-flex gap-2">
+          <form method="post" action="{{ url_for('approve_comment', comment_id=comment.idc) }}">
+            <button type="submit" class="btn btn-success btn-sm">Aprobar</button>
+          </form>
+          <form method="post" action="{{ url_for('reject_comment', comment_id=comment.idc) }}">
+            <button type="submit" class="btn btn-outline-warning btn-sm">Rechazar</button>
+          </form>
+          <form method="post" action="{{ url_for('delete_comment_route', comment_id=comment.idc) }}">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <h2 class="h5 fw-bold mb-2">No hay comentarios pendientes</h2>
+    <p class="text-muted mb-0">¡Todo está al día! Los usuarios podrán ver sus comentarios aprobados inmediatamente.</p>
+  </div>
+{% endif %}
+{% endblock %}
+

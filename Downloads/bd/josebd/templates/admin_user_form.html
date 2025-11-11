@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'edit' %}Editar usuario{% else %}Nuevo usuario{% endif %} · NeoBlog{% endblock %}
+
+{% block content %}
+{% set is_edit = mode == 'edit' %}
+<div class="row justify-content-center">
+  <div class="col-lg-7 col-xl-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h4 fw-bold mb-3">{% if is_edit %}Editar usuario{% else %}Crear nuevo usuario{% endif %}</h1>
+        <p class="text-muted mb-4">{% if is_edit %}Actualiza la información del usuario seleccionado.{% else %}Completa los datos para registrar una cuenta nueva.{% endif %}</p>
+        <form method="post">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" value="{{ user.nombre if user else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ user.mail if user else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña{% if is_edit %} (opcional){% endif %}</label>
+            <input type="password" class="form-control" id="password" name="password" {% if not is_edit %}required{% endif %}>
+            {% if is_edit %}
+              <div class="form-text">Deja este campo vacío para mantener la contraseña actual.</div>
+            {% endif %}
+          </div>
+          <div class="mb-4">
+            <label for="rol" class="form-label">Rol</label>
+            <select class="form-select" id="rol" name="rol">
+              <option value="Usuario" {% if (user and user.rol == 'Usuario') or not user %}selected{% endif %}>Usuario</option>
+              <option value="Administrador" {% if user and user.rol == 'Administrador' %}selected{% endif %}>Administrador</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <a href="{{ url_for('admin_users') }}" class="btn btn-link px-0">Cancelar</a>
+            <button type="submit" class="btn btn-success">{% if is_edit %}Guardar cambios{% else %}Crear usuario{% endif %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

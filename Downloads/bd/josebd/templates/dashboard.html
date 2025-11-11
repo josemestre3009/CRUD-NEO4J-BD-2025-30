@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Posts · NeoBlog{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Posts disponibles</h1>
+    <p class="text-muted mb-0">Participa en la conversación. Tus comentarios serán moderados antes de publicarse.</p>
+  </div>
+  <div class="text-end d-flex flex-column align-items-end gap-2">
+    <a href="{{ url_for('create_post_view') }}" class="btn btn-primary btn-sm">Nuevo post</a>
+    <span class="badge bg-primary-subtle text-primary-emphasis py-2 px-3">
+      {{ posts|length }} posts
+    </span>
+  </div>
+</div>
+
+{% if posts %}
+  <div class="row g-4">
+    {% for post in posts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-gradient rounded-pill mb-3">#{{ post.idp }}</span>
+            <h2 class="h5 fw-bold">{{ post.titulo }}</h2>
+            <p class="small text-uppercase text-muted fw-semibold mb-2">{{ post.tema or 'Sin tema' }}</p>
+            <p class="text-muted flex-grow-1">{{ post.contenido[:120] }}{% if post.contenido|length > 120 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="small text-muted">
+                {% if post.autor %}
+                  <span class="d-block mb-1">Autor: {{ post.autor.nombre or post.autor.mail }}</span>
+                {% endif %}
+                <span class="me-2">👍 {{ post.likes }}</span>
+                <span class="me-2">👎 {{ post.dislikes }}</span>
+                <span>{{ post.comentarios|length }} comentario{% if post.comentarios|length != 1 %}s{% endif %}</span>
+              </div>
+              <a href="{{ url_for('post_detail', post_id=post.idp) }}" class="btn btn-outline-primary btn-sm">Ver detalle</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <p class="text-muted mb-3">No hay posts disponibles aún.</p>
+  </div>
+{% endif %}
+{% endblock %}
+

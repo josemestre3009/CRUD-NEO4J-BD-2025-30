@@ -1,0 +1,33 @@
+:root {
+  --bs-body-font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bs-border-radius: 0.75rem;
+}
+
+body {
+  background: linear-gradient(180deg, #f8f9fb 0%, #f3f4f8 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  border-radius: 1.25rem;
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.navbar-brand {
+  letter-spacing: 0.08em;
+}
+
+.flash-wrapper .alert {
+  border-radius: 0.85rem;
+}
+
+footer {
+  margin-top: auto;
+}
+

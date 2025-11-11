@@ -1,0 +1,5 @@
+Flask==3.0.2
+neo4j==5.18.0
+python-dotenv==1.0.1
+Werkzeug==3.0.2
+bcrypt==4.1.2

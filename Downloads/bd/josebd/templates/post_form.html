@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Post · NeoBlog{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h4 fw-bold mb-3">Crear un nuevo post</h1>
+        <p class="text-muted mb-4">Comparte contenido con la comunidad. Los comentarios que recibas pasarán por moderación.</p>
+
+        <form method="post">
+          <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" class="form-control form-control-lg" id="titulo" name="titulo" required>
+          </div>
+          <div class="mb-3">
+            <label for="tema" class="form-label">Tema</label>
+            <input type="text" class="form-control" id="tema" name="tema" placeholder="Tecnología, Noticias, Opinión..." required>
+          </div>
+          <div class="mb-4">
+            <label for="contenido" class="form-label">Contenido</label>
+            <textarea class="form-control" id="contenido" name="contenido" rows="6" required></textarea>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <a href="{{ url_for('index') }}" class="btn btn-link px-0">Cancelar</a>
+            <button type="submit" class="btn btn-primary btn-lg">Publicar post</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.titulo }} · NeoBlog{% endblock %}
+
+{% block content %}
+{% set user_reaction = post.user_reaction | default('') %}
+{% set aprobados = post.comentarios_aprobados %}
+{% set rechazados = post.comentarios_rechazados %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <span class="badge bg-secondary-subtle text-secondary-emphasis mb-3">ID: {{ post.idp }}</span>
+        <h1 class="h3 fw-bold mb-3">{{ post.titulo }}</h1>
+        <p class="small text-uppercase text-muted fw-semibold mb-3">{{ post.tema or 'Sin tema' }}</p>
+        <p class="lead text-body">{{ post.contenido }}</p>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+          <div class="d-flex gap-2">
+            <form method="post" action="{{ url_for('react_post', post_id=post.idp) }}">
+              <input type="hidden" name="reaction" value="like">
+              <button type="submit" class="btn btn-sm {% if user_reaction == 'like' %}btn-success{% else %}btn-outline-success{% endif %}">
+                👍 {{ post.likes }}
+              </button>
+            </form>
+            <form method="post" action="{{ url_for('react_post', post_id=post.idp) }}">
+              <input type="hidden" name="reaction" value="dislike">
+              <button type="submit" class="btn btn-sm {% if user_reaction == 'dislike' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+                👎 {{ post.dislikes }}
+              </button>
+            </form>
+          </div>
+          {% if post.autor %}
+            <span class="text-muted">Autor: {{ post.autor.nombre or post.autor.mail }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-4">Comentarios aprobados</h2>
+        {% if aprobados %}
+          <div class="list-group list-group-flush">
+            {% for comentario in aprobados %}
+              <div class="list-group-item px-0">
+                <div class="d-flex justify-content-between mb-1">
+                  <strong>{{ comentario.autor.nombre or comentario.autor.mail or comentario.autor_nombre }}</strong>
+                  <span class="badge bg-success-subtle text-success-emphasis">{{ comentario.estado|capitalize }}</span>
+                </div>
+                <p class="mb-1 text-body">{{ comentario.contenido }}</p>
+                <small class="text-muted">Publicado el {{ comentario.created_at | format_datetime }}</small>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Aún no hay comentarios aprobados.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold mb-0">Comentarios rechazados</h2>
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#rechazadosCollapse" aria-expanded="false" aria-controls="rechazadosCollapse">
+            Mostrar/Ocultar ({{ rechazados|length }})
+          </button>
+        </div>
+        <div class="collapse" id="rechazadosCollapse">
+          {% if rechazados %}
+            <div class="list-group list-group-flush">
+              {% for comentario in rechazados %}
+                <div class="list-group-item px-0">
+                  <div class="d-flex justify-content-between mb-1">
+                    <strong>{{ comentario.autor.nombre or comentario.autor.mail or comentario.autor_nombre }}</strong>
+                    <span class="badge bg-danger-subtle text-danger-emphasis">Rechazado</span>
+                  </div>
+                  <p class="mb-1 text-body">{{ comentario.contenido }}</p>
+                  <small class="text-muted">Enviado el {{ comentario.created_at | format_datetime }}</small>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">No hay comentarios rechazados.</p>
+          {% endif %}
+        </div>
+        {% if not rechazados %}
+          <p class="text-muted small mb-0">Aquí aparecerán los comentarios rechazados por la moderación.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">Agregar un comentario</h2>
+        <p class="text-muted small mb-4">
+          Tu comentario quedará pendiente hasta que un administrador lo apruebe.
+        </p>
+        <form method="post" action="{{ url_for('comment_post', post_id=post.idp) }}">
+          <div class="mb-3">
+            <label for="contenido" class="form-label">Comentario</label>
+            <textarea class="form-control" id="contenido" name="contenido" rows="5" required></textarea>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Enviar comentario</button>
+          </div>
+        </form>
+        <a href="{{ url_for('index') }}" class="btn btn-link btn-sm mt-3 px-0">← Volver a la lista de posts</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
